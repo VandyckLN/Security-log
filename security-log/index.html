@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Higienização de Dados</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Font Awesome para ícones -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="login-body">
+    <!-- Partículas de fundo animadas -->
+    <div class="particles" id="particles"></div>
+
+    <div class="login-container">
+      <div class="login-card">
+        <!-- Lado esquerdo - Branding -->
+        <div class="login-brand">
+          <div class="brand-content">
+            <div class="brand-icon">
+              <i class="fas fa-shield-halved"></i>
+            </div>
+            <h1>Data Shield</h1>
+            <p>Plataforma de Higienização e Sanitização de Dados</p>
+            <div class="brand-features">
+              <div class="feature">
+                <i class="fas fa-check-circle"></i>
+                <span>Proteção contra XSS</span>
+              </div>
+              <div class="feature">
+                <i class="fas fa-check-circle"></i>
+                <span>Validação de entradas</span>
+              </div>
+              <div class="feature">
+                <i class="fas fa-check-circle"></i>
+                <span>Sanitização em tempo real</span>
+              </div>
+              <div class="feature">
+                <i class="fas fa-check-circle"></i>
+                <span>Relatório de vulnerabilidades</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lado direito - Formulário -->
+        <div class="login-form-section">
+          <div class="form-header">
+            <h2>Bem-vindo de volta</h2>
+            <p>Faça login para acessar o painel</p>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <!-- Campo Email -->
+            <div class="input-group" id="emailGroup">
+              <label for="email">
+                <i class="fas fa-envelope"></i> E-mail
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="seu@email.com"
+                autocomplete="email"
+                required
+              />
+              <div class="input-feedback" id="emailFeedback"></div>
+              <div class="sanitize-info" id="emailSanitizeInfo"></div>
+            </div>
+
+            <!-- Campo Senha -->
+            <div class="input-group" id="passwordGroup">
+              <label for="password"> <i class="fas fa-lock"></i> Senha </label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Digite sua senha"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-password"
+                  id="togglePassword"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <div class="input-feedback" id="passwordFeedback"></div>
+              <div class="sanitize-info" id="passwordSanitizeInfo"></div>
+            </div>
+
+            <!-- Opções extras -->
+            <div class="form-options">
+              <label class="checkbox-custom">
+                <input type="checkbox" id="remember" />
+                <span class="checkmark"></span>
+                Lembrar de mim
+              </label>
+              <a href="#" class="forgot-link">Esqueceu a senha?</a>
+            </div>
+
+            <!-- Botão de Login -->
+            <button type="submit" class="btn-login" id="btnLogin">
+              <span class="btn-text">Entrar</span>
+              <span class="btn-loader" style="display: none">
+                <i class="fas fa-spinner fa-spin"></i>
+              </span>
+            </button>
+          </form>
+
+          <!-- Link para cadastro -->
+          <div class="form-footer">
+            <p>
+              Não possui uma conta?
+              <a href="register.html" class="link-register">Criar conta</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bibliotecas de sanitização via CDN -->
+    <!-- DOMPurify: Sanitiza HTML e previne XSS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.8/purify.min.js"></script>
+    <!-- validator.js: Validação e sanitização de strings -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/validator/13.11.0/validator.min.js"></script>
+
+    <!-- Scripts do projeto -->
+    <script src="js/owasp-detector.js"></script>
+    <script src="js/sanitizer.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

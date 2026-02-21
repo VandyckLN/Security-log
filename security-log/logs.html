@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logs de Segurança — Data Shield</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/logs.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="logs-body">
+    <!-- Navbar -->
+    <nav class="logs-nav">
+      <div class="nav-brand">
+        <i class="fas fa-shield-halved"></i>
+        <span>Data Shield</span>
+      </div>
+
+    </nav>
+
+    <!-- Header com stats -->
+    <header class="logs-header">
+      <div class="header-content">
+        <div class="header-title">
+          <h1>
+            <i class="fas fa-file-shield"></i> Painel de Logs de Segurança
+          </h1>
+          <p>
+            Monitoramento de higienização e detecção de ataques — baseado no
+            OWASP Top 10
+          </p>
+        </div>
+        <div class="header-actions">
+          <button class="btn-action btn-test" id="btnTestAttacks">
+            <i class="fas fa-vial"></i> Simular Ataques
+          </button>
+          <button class="btn-action btn-export" id="btnExport">
+            <i class="fas fa-download"></i> Exportar
+          </button>
+          <button class="btn-action btn-clear" id="btnClear">
+            <i class="fas fa-trash-alt"></i> Limpar Logs
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Cards -->
+    <section class="stats-grid">
+      <div class="stat-card stat-total">
+        <div class="stat-icon"><i class="fas fa-list-check"></i></div>
+        <div class="stat-info">
+          <span class="stat-number" id="statTotal">0</span>
+          <span class="stat-label">Total de Eventos</span>
+        </div>
+      </div>
+      <div class="stat-card stat-threats">
+        <div class="stat-icon"><i class="fas fa-skull-crossbones"></i></div>
+        <div class="stat-info">
+          <span class="stat-number" id="statThreats">0</span>
+          <span class="stat-label">Ameaças Detectadas</span>
+        </div>
+      </div>
+      <div class="stat-card stat-critical">
+        <div class="stat-icon"><i class="fas fa-radiation"></i></div>
+        <div class="stat-info">
+          <span class="stat-number" id="statCritical">0</span>
+          <span class="stat-label">Severidade Crítica</span>
+        </div>
+      </div>
+      <div class="stat-card stat-safe">
+        <div class="stat-icon"><i class="fas fa-check-double"></i></div>
+        <div class="stat-info">
+          <span class="stat-number" id="statSafe">0</span>
+          <span class="stat-label">Entradas Seguras</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- OWASP Categories Reference -->
+    <section class="owasp-section">
+      <div class="section-header" id="toggleOwasp">
+        <h2>
+          <i class="fas fa-book-open"></i> Referência OWASP — Categorias
+          Monitoradas
+        </h2>
+        <i class="fas fa-chevron-down toggle-icon" id="owaspToggleIcon"></i>
+      </div>
+      <div class="owasp-grid" id="owaspGrid">
+        <!-- Preenchido via JS -->
+      </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="filters-bar">
+      <div class="filter-group">
+        <label><i class="fas fa-filter"></i> Filtros:</label>
+        <div class="filter-chips">
+          <button class="chip active" data-filter="all">Todos</button>
+          <button class="chip" data-filter="critical">
+            <i class="fas fa-skull-crossbones"></i> Crítico
+          </button>
+          <button class="chip" data-filter="danger">
+            <i class="fas fa-times-circle"></i> Perigo
+          </button>
+          <button class="chip" data-filter="warning">
+            <i class="fas fa-exclamation-triangle"></i> Alerta
+          </button>
+          <button class="chip" data-filter="success">
+            <i class="fas fa-check-circle"></i> Sucesso
+          </button>
+          <button class="chip" data-filter="info">
+            <i class="fas fa-info-circle"></i> Info
+          </button>
+        </div>
+      </div>
+      <div class="search-group">
+        <i class="fas fa-search"></i>
+        <input type="text" id="logSearch" placeholder="Buscar nos logs..." />
+      </div>
+    </section>
+
+    <!-- Tabela de Logs -->
+    <section class="logs-table-section">
+      <div class="table-wrapper">
+        <table class="logs-table" id="logsTable">
+          <thead>
+            <tr>
+              <th class="col-severity">Sev.</th>
+              <th class="col-time">Horário</th>
+              <th class="col-type">Tipo</th>
+              <th class="col-message">Mensagem</th>
+              <th class="col-owasp">OWASP</th>
+              <th class="col-details">Detalhes</th>
+            </tr>
+          </thead>
+          <tbody id="logsTableBody">
+            <!-- Preenchido via JS -->
+          </tbody>
+        </table>
+
+        <div class="empty-state" id="emptyState" style="display: none">
+          <i class="fas fa-inbox"></i>
+          <h3>Nenhum log encontrado</h3>
+          <p>Os logs de higienização e detecção de ataques aparecerão aqui.</p>
+          <p>Volte à tela de login e tente inserir dados para gerar logs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal de Detalhes -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-card" id="modalCard">
+        <div class="modal-header" id="modalHeader">
+          <h3 id="modalTitle">Detalhes da Ameaça</h3>
+          <button class="modal-close" id="modalClose">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body" id="modalBody">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.8/purify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/validator/13.11.0/validator.min.js"></script>
+    <script src="js/owasp-detector.js"></script>
+    <script src="js/sanitizer.js"></script>
+    <script src="js/logs.js"></script>
+  </body>
+</html>

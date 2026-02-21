@@ -1,0 +1,327 @@
+/* ========================================
+   REGISTRO / CADASTRO — Estilos adicionais
+   (Complementa style.css)
+   ======================================== */
+
+/* Seção do formulário de registro precisa de mais espaço */
+.register-form-section {
+  padding: 2rem 2.5rem;
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+
+.register-form-section .form-header {
+  margin-bottom: 1.25rem;
+}
+
+.register-form-section .input-group {
+  margin-bottom: 0.85rem;
+}
+
+/* ========================================
+   BARRA DE FORÇA DA SENHA
+   ======================================== */
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+}
+
+.password-strength.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.strength-bar {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 4px;
+  transition:
+    width 0.4s ease,
+    background 0.4s ease;
+}
+
+.strength-fill.weak {
+  width: 33%;
+  background: var(--danger);
+}
+
+.strength-fill.medium {
+  width: 66%;
+  background: var(--warning);
+}
+
+.strength-fill.strong {
+  width: 100%;
+  background: var(--success);
+}
+
+.strength-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 50px;
+  text-align: right;
+}
+
+.strength-label.weak {
+  color: var(--danger);
+}
+
+.strength-label.medium {
+  color: var(--warning);
+}
+
+.strength-label.strong {
+  color: var(--success);
+}
+
+/* ========================================
+   BOTÃO DE REGISTRO (variação do btn-login)
+   ======================================== */
+.btn-register {
+  background: linear-gradient(135deg, var(--accent) 0%, #00a381 100%);
+  margin-top: 0.5rem;
+}
+
+.btn-register:hover:not(:disabled) {
+  box-shadow: 0 8px 25px rgba(0, 206, 201, 0.4);
+}
+
+.btn-register .btn-text i {
+  margin-right: 0.5rem;
+}
+
+/* ========================================
+   FOOTER DO CADASTRO
+   ======================================== */
+.register-footer {
+  margin-top: 1rem;
+}
+
+.register-footer p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.link-login {
+  color: var(--primary-light);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.link-login:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* ========================================
+   ANIMAÇÃO DE SUCESSO
+   ======================================== */
+.register-success-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 15, 26, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.4s ease;
+}
+
+.register-success-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 3rem 2.5rem;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  border: 1px solid rgba(0, 206, 201, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 206, 201, 0.15);
+  animation: scaleIn 0.4s ease;
+}
+
+.register-success-card .success-icon,
+.register-success-card .success-checkmark {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+}
+
+.register-success-card .check-icon {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  border-radius: 50%;
+  box-sizing: content-box;
+  border: 3px solid var(--success);
+  animation: lso-checkPop 0.5s ease;
+}
+
+.register-success-card .check-icon::before {
+  top: 3px;
+  left: -2px;
+  width: 30px;
+  transform-origin: 100% 50%;
+  border-radius: 100px 0 0 100px;
+}
+
+.register-success-card .check-icon::after {
+  top: 0;
+  left: 30px;
+  width: 60px;
+  transform-origin: 0 50%;
+  border-radius: 0 100px 100px 0;
+  animation: lso-rotateCircle 4.25s ease-in;
+}
+
+.register-success-card .check-icon::before,
+.register-success-card .check-icon::after {
+  content: "";
+  height: 100px;
+  position: absolute;
+  background: var(--bg-card);
+  transform: rotate(-45deg);
+}
+
+.register-success-card .icon-line {
+  height: 4px;
+  background-color: var(--success);
+  display: block;
+  border-radius: 2px;
+  position: absolute;
+  z-index: 10;
+}
+
+.register-success-card .icon-line.line-tip {
+  top: 46px;
+  left: 14px;
+  width: 25px;
+  transform: rotate(45deg);
+  animation: lso-iconLineTip 0.75s ease;
+}
+
+.register-success-card .icon-line.line-long {
+  top: 38px;
+  right: 8px;
+  width: 47px;
+  transform: rotate(-45deg);
+  animation: lso-iconLineLong 0.75s ease;
+}
+
+.register-success-card .icon-circle {
+  top: -4px;
+  left: -4px;
+  z-index: 10;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  position: absolute;
+  box-sizing: content-box;
+  border: 3px solid rgba(0, 184, 148, 0.3);
+}
+
+.register-success-card .icon-fix {
+  top: 8px;
+  width: 5px;
+  left: 26px;
+  z-index: 1;
+  height: 85px;
+  position: absolute;
+  transform: rotate(-45deg);
+  background-color: var(--bg-card);
+}
+
+.register-success-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.register-success-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.register-success-card .btn-go-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-dark) 100%
+  );
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.register-success-card .btn-go-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(108, 92, 231, 0.4);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ========================================
+   RESPONSIVIDADE CADASTRO
+   ======================================== */
+@media (max-width: 768px) {
+  .register-form-section {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-form-section {
+    padding: 1.25rem 1rem;
+  }
+
+  .register-form-section .form-header h2 {
+    font-size: 1.15rem;
+  }
+
+  .register-success-card {
+    padding: 2rem 1.5rem;
+  }
+}
